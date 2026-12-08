@@ -539,3 +539,7 @@ table.t tfoot td { font-weight: 800; background: var(--surface-2); border-top: 1
 .kv dt { color: var(--ink-3); font-weight: 600; }
 .kv dd { margin: 0; }
 .notice a { color: var(--brand); font-weight: 600; text-decoration: none; }
+.tache { display: flex; gap: 12px; align-items: center; padding: 10px 6px; border-bottom: 1px solid var(--line-2); }
+.tache:last-child { border-bottom: 0; }
+.tache input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--brand); flex-shrink: 0; }
+@media print { .side, .topbar, .bottom-nav, .modal-foot, .modal-head button { display: none !important; } .overlay { position: static; background: none; } .modal { box-shadow: none; max-height: none; } }

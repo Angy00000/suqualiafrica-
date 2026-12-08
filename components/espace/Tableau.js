@@ -46,6 +46,28 @@ export default function Tableau({ ctx }) {
         <Stat label="Financements obtenus" value={int(t.finances)} sub={money(t.montant_finance)} />
       </div>
 
+      {(d.finances || d.mesTaches.length > 0 || d.enRetard > 0) && (
+        <div className="two" style={{ marginBottom: 16 }}>
+          <div className="card">
+            <div className="card-head"><h3>Mes tâches</h3><Link href="/espace/taches" className="small">Toutes les tâches{d.enRetard ? ` · ⚠️ ${d.enRetard} en retard` : ''}</Link></div>
+            {d.mesTaches.length === 0 ? <div className="empty">Aucune tâche en cours pour vous.</div> : (
+              <div className="table-wrap"><table className="t"><tbody>
+                {d.mesTaches.map((x) => <tr key={x.id}><td>{x.titre}</td><td className="small">{x.echeance ? <span style={{ color: x.echeance < new Date().toISOString().slice(0, 10) ? 'var(--red)' : 'inherit' }}>{date(x.echeance)}</span> : '—'}</td></tr>)}
+              </tbody></table></div>
+            )}
+          </div>
+          {d.finances && (
+            <div className="card card-pad">
+              <h3>Finances</h3>
+              <div className="stat-value" style={{ color: d.finances.solde < 0 ? 'var(--red)' : 'var(--green)' }}>{money(d.finances.solde)}</div>
+              <div className="small muted">Solde disponible</div>
+              <p className="small">Ce mois-ci : <b style={{ color: 'var(--green)' }}>+ {money(d.finances.entrees_mois)}</b> · <b style={{ color: 'var(--red)' }}>− {money(d.finances.sorties_mois)}</b></p>
+              <Link href="/espace/finances" className="small">Voir les finances →</Link>
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="two">
         <div className="grid">
           <div className="card card-pad">

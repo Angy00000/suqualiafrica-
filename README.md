@@ -33,7 +33,15 @@ Le site et l'espace sont reliés : ce que l'équipe publie dans l'espace appara�
 - **Ressources** : guides, modèles et liens.
 - **Comptes** et **Site et paramètres**.
 
-Rôles : administrateur, direction, conseiller, consultation (lecture seule), entrepreneur accompagné (réseau, son entreprise, sa vitrine, formations, ressources).
+### Gestion interne
+
+- **Équipe et tâches** : tâches avec responsable, échéance, priorité et projet ; réunions et procès-verbaux imprimables.
+- **Finances** : recettes et dépenses numérotées (REC-, DEP-), pièce justificative jointe, solde par mode (espèces, Wave, Orange Money, banque), export. Une opération ne se supprime jamais : elle s'annule avec un motif.
+- **Partenaires** : institutions, bailleurs, ONG, entreprises ; état de la relation, contacts, fonds reçus.
+- **Projets** : budget, fonds reçus et dépensés, tâches et documents liés.
+- **Documents** : fichiers (PDF, images, Word, Excel, PowerPoint, 3 Mo au plus) ou liens ; documents confidentiels réservés à la direction et aux finances.
+
+Rôles : administrateur, direction, trésorier (finances, partenaires, projets, documents), conseiller, consultation (lecture seule), entrepreneur accompagné (réseau, son entreprise, sa vitrine, formations, ressources).
 
 ## Stack
 

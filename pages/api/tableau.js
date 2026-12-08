@@ -1,8 +1,9 @@
 import { handler } from '../../lib/api';
+import { can } from '../../lib/perms';
 import { q, one } from '../../lib/db';
 
 // Tableau de bord et indicateurs d'impact
-export default handler(async () => {
+export default handler(async (req, res, user) => {
   const total = await one(`SELECT
       count(*)::int AS accompagnes,
       count(*) FILTER (WHERE formalise)::int AS formalises,
@@ -29,5 +30,13 @@ export default handler(async () => {
   const prochaines = await q(`SELECT DISTINCT ON (s.beneficiaire_id) s.beneficiaire_id, s.prochaine_action, s.date_suivi, b.nom_entreprise
     FROM suivis s JOIN beneficiaires b ON b.id=s.beneficiaire_id WHERE b.actif AND s.prochaine_action IS NOT NULL
     ORDER BY s.beneficiaire_id, s.date_suivi DESC, s.id DESC LIMIT 8`);
-  return { total, parEtape, parSecteur, parRegion, demandes, messages, aValider: aValider.n, formations, formes: formes.n, sansSuivi, prochaines };
+  const finances = can(user.role, 'finances') ? await one(`SELECT
+      COALESCE(sum(CASE WHEN sens='entree' THEN montant ELSE -montant END) FILTER (WHERE NOT annule),0)::float AS solde,
+      COALESCE(sum(montant) FILTER (WHERE NOT annule AND sens='entree' AND date_trunc('month',date_op)=date_trunc('month',current_date)),0)::float AS entrees_mois,
+      COALESCE(sum(montant) FILTER (WHERE NOT annule AND sens='sortie' AND date_trunc('month',date_op)=date_trunc('month',current_date)),0)::float AS sorties_mois
+    FROM operations`) : null;
+  const mesTaches = can(user.role, 'taches') ? await q(`SELECT id, titre, echeance, priorite, statut FROM taches
+    WHERE responsable_id=$1 AND statut<>'termine' ORDER BY echeance NULLS LAST LIMIT 8`, [user.id]) : [];
+  const enRetard = can(user.role, 'taches') ? (await one("SELECT count(*)::int AS n FROM taches WHERE statut<>'termine' AND echeance < current_date")).n : 0;
+  return { finances, mesTaches, enRetard, total, parEtape, parSecteur, parRegion, demandes, messages, aValider: aValider.n, formations, formes: formes.n, sansSuivi, prochaines };
 }, { module: 'tableau' });

@@ -15,6 +15,11 @@ import Ressources from '../../components/espace/Ressources';
 import MonEntreprise from '../../components/espace/MonEntreprise';
 import Comptes from '../../components/espace/Comptes';
 import Parametres from '../../components/espace/Parametres';
+import Finances from '../../components/espace/Finances';
+import Partenaires from '../../components/espace/Partenaires';
+import Projets from '../../components/espace/Projets';
+import Taches from '../../components/espace/Taches';
+import Documents from '../../components/espace/Documents';
 import { ChangerCode, MonCompte } from '../../components/espace/Acces';
 
 const NAV = [
@@ -25,6 +30,12 @@ const NAV = [
   { k: 'beneficiaires', l: 'Bénéficiaires', ic: '🌱', m: 'beneficiaires', short: 'Bénéf.' },
   { k: 'formations', l: 'Formations', ic: '🎓', m: 'formations', short: 'Formations' },
   { k: 'ressources', l: 'Ressources', ic: '📚', m: 'ressources' },
+  { sep: 'Gestion interne' },
+  { k: 'taches', l: 'Équipe et tâches', ic: '✅', m: 'taches' },
+  { k: 'finances', l: 'Finances', ic: '💰', m: 'finances' },
+  { k: 'partenaires', l: 'Partenaires', ic: '🤝', m: 'partenaires' },
+  { k: 'projets', l: 'Projets', ic: '📌', m: 'partenaires' },
+  { k: 'documents', l: 'Documents', ic: '🗂️', m: 'documents' },
   { sep: 'Administration' },
   { k: 'comptes', l: 'Comptes', ic: '🔐', m: 'comptes' },
   { k: 'parametres', l: 'Site et paramètres', ic: '⚙️', m: 'parametres' },
@@ -74,6 +85,11 @@ export default function Espace() {
     if (page === 'comptes') screen = <Comptes ctx={ctx} />;
     if (page === 'parametres') screen = <Parametres ctx={ctx} />;
     if (page === 'compte') screen = <MonCompte ctx={ctx} />;
+    if (page === 'taches') screen = <Taches ctx={ctx} />;
+    if (page === 'finances') screen = <Finances ctx={ctx} />;
+    if (page === 'partenaires') screen = <Partenaires ctx={ctx} id={slug[1]} />;
+    if (page === 'projets') screen = <Projets ctx={ctx} id={slug[1]} />;
+    if (page === 'documents') screen = <Documents ctx={ctx} />;
   }
   const bottom = items.filter((n) => n.short).slice(0, 5);
 

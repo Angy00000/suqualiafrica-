@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import { handler, fail, str, journal, codeProvisoire } from '../../../lib/api';
 import { q, one } from '../../../lib/db';
 
-const ROLES_EQUIPE = ['admin', 'direction', 'conseiller', 'consultation'];
+const ROLES_EQUIPE = ['admin', 'direction', 'tresorier', 'conseiller', 'consultation'];
 
 // Comptes de l'équipe (les comptes entrepreneurs se créent depuis la fiche du bénéficiaire)
 export default handler(async (req, res, user) => {

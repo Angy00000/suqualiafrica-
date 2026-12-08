@@ -3,7 +3,7 @@ import { api, datetime, waLink } from '../../lib/client';
 import { ROLES } from '../../lib/perms';
 import { useData, Loading, PageHead, Badge, Modal, Field, Select, run } from '../ui';
 
-const EQUIPE = ['admin', 'direction', 'conseiller', 'consultation'];
+const EQUIPE = ['admin', 'direction', 'tresorier', 'conseiller', 'consultation'];
 
 export default function Comptes({ ctx }) {
   const { data, error, reload } = useData(() => api('users'));
